@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afrekenen – Transformatie Mastermind 16 januari 2027</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="ck-body">
+<header class="fn-top ck-top">
+  <a class="fn-logo" href="/transformatie-mastermind-direct"><img src="/logo-header.webp" alt="Salar Azimi"></a>
+  <span class="fn-tag">Afrekenen</span>
+  <span class="ck-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Beveiligd</span>
+</header>
+<main class="ck-main">
+  <div class="ck-in">
+    <a class="ck-back" href="/transformatie-mastermind-direct#pakketten">← Terug naar de pakketten</a>
+    <h1>Afrekenen</h1>
+    <p class="ck-sub">Transformatie Mastermind · 16 januari 2027 · Hotel De Elderschans, Aardenburg</p>
+    <form class="ck-grid" id="ck" novalidate>
+      <section class="ck-col ck-order">
+        <span class="ck-lbl">Je bestelling</span>
+        <div class="ck-card">
+          <div class="ck-item">
+            <img src="/amm-trio.webp" alt="">
+            <div class="ck-item-t"><b id="ck-pk">Silver</b><span>Transformatie Mastermind · 16 januari 2027</span><button type="button" class="ck-change" id="ck-change">Ander ticket kiezen</button></div>
+            <b class="ck-item-p" id="ck-pp">€ 999</b>
+          </div>
+          <div class="ck-tks f-row" id="ck-tks" hidden>
+            <label hidden>Ticket</label>
+            <label class="am-tk"><input type="radio" name="ticket" value="Bronze"><span class="am-tk-n"><b>Bronze</b><small>Toegang, diner, speech en huddle</small></span><span class="am-tk-p">€ 499</span></label>
+            <label class="am-tk"><input type="radio" name="ticket" value="Silver" checked><span class="am-tk-n"><b>Silver</b><small>Meest gekozen · incl. afterparty</small></span><span class="am-tk-p">€ 999</span></label>
+            <label class="am-tk"><input type="radio" name="ticket" value="Gold"><span class="am-tk-n"><b>Gold</b><small>Max. 10 plaatsen · 1-op-1 met Salar</small></span><span class="am-tk-p">€ 1.499</span></label>
+            <label class="am-tk"><input type="radio" name="ticket" value="Platinum"><span class="am-tk-n"><b>Platinum</b><small>Volledig verzorgd weekend</small></span><span class="am-tk-p">€ 1.999</span></label>
+          </div>
+          <div class="ck-row"><span>Aantal personen</span><span class="ck-qty"><button type="button" data-q="-1" aria-label="Minder">−</button><input id="ck-n" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Aantal personen"><button type="button" data-q="1" aria-label="Meer">+</button></span></div>
+          <div class="ck-row ck-tot"><span>Totaal</span><span><b id="ck-tot">€ 999</b><small>excl. btw</small></span></div>
+        </div>
+        <ul class="ck-usp"><li>Plek definitief na betaling</li><li>Bevestiging en factuur per e-mail</li><li>Vragen? <a href="mailto:alexander@salarazimi.nl">alexander@salarazimi.nl</a></li></ul>
+      </section>
+      <section class="ck-col ck-form">
+        <span class="ck-lbl">Contactgegevens</span>
+        <div class="ck-card ck-fields">
+          <div class="ck-f2">
+            <div class="am-f"><label for="ck-vn">Voornaam <i>*</i></label><input id="ck-vn" type="text" autocomplete="given-name" required></div>
+            <div class="am-f"><label for="ck-an">Achternaam <i>*</i></label><input id="ck-an" type="text" autocomplete="family-name" required></div>
+          </div>
+          <div class="am-f"><label for="ck-mail">E-mailadres <i>*</i></label><input id="ck-mail" type="email" autocomplete="email" inputmode="email" placeholder="naam@bedrijf.nl" required></div>
+          <div class="am-f"><label for="ck-tel">Telefoonnummer <i>*</i></label><input id="ck-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+31 6" required></div>
+          <div class="am-f"><label for="ck-bd">Bedrijf <small>(optioneel)</small></label><input id="ck-bd" type="text" autocomplete="organization"></div>
+        </div>
+        <span class="ck-lbl">Over je business <small>optioneel · zo bereiden Salar, Rabi en Otto zich op jou voor</small></span>
+        <div class="ck-card ck-fields">
+          <div class="am-f"><label for="ck-wie">Wie ben je en wat doe je?</label><textarea id="ck-wie" rows="2" placeholder="Bijv. eigenaar van een bouwbedrijf met 12 man"></textarea></div>
+          <div class="am-f"><label for="ck-bn">Grootste bottleneck in je bedrijf?</label><textarea id="ck-bn" rows="2" placeholder="Winst, tijd, personeel, systemen…"></textarea></div>
+        </div>
+        <p class="f-err" id="ck-err" hidden>Vul de velden met een * in.</p>
+        <button class="btn-gold am-bk-btn ck-go" type="submit" id="ck-go">Verder naar betalen <span>→</span></button>
+        <p class="ck-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Veilig afrekenen · prijzen per persoon, excl. btw</p>
+        <a class="ck-alt" href="https://calendly.com/alexander-salarazimi/selectie-gesprek-transformatie-mastermind" target="_blank" rel="noopener noreferrer">Liever eerst een kort gesprek? Plan een moment →</a>
+      </section>
+    </form>
+    <section class="ck-done" id="ck-done" hidden>
+      <span class="ck-check">✓</span>
+      <h2>Bedankt<span id="ck-done-n"></span>, je bestelling is binnen.</h2>
+      <p class="ck-done-sum"><b id="ck-done-pk">Silver</b> · <span id="ck-done-tot">€ 999</span> excl. btw · 16 januari 2027</p>
+      <p>Je ontvangt zo snel mogelijk een e-mail op <b id="ck-done-m"></b> met je betaallink (iDEAL of creditcard). Zodra de betaling binnen is, is je plek definitief en krijg je de bevestiging en factuur.</p>
+      <p class="ck-small">Geen mail ontvangen? Check je spam of mail <a href="mailto:alexander@salarazimi.nl">alexander@salarazimi.nl</a>.</p>
+      <a class="ck-alt" href="https://calendly.com/alexander-salarazimi/selectie-gesprek-transformatie-mastermind" target="_blank" rel="noopener noreferrer">Wil je het liever persoonlijk bevestigen? Plan een kort gesprek →</a>
+    </section>
+  </div>
+</main>
+<footer class="ck-foot">© 2026 Salar Azimi · <a href="/">salarazimi.nl</a></footer>
+<script>
+(function(){
+  // ===== TRACKING (Meta, TikTok, Google) =====
+  // Vul hier de ID's in. Leeg = niets wordt geladen en er verschijnt ook geen cookiemelding.
+  var T={meta:'',tiktok:'',ga4:''}; // bijv. meta:'123456789012345', tiktok:'C1ABCDEF...', ga4:'G-XXXXXXX'
+  var on=false;
+  window.azTrack=function(ev){if(!on)return;try{
+    if(window.fbq)fbq('track',ev==='Schedule'?'Schedule':'Lead');
+    if(window.ttq)ttq.track(ev==='Schedule'?'Schedule':'SubmitForm');
+    if(window.gtag)gtag('event',ev==='Schedule'?'schedule_call':'generate_lead');}catch(e){}};
+  // geboekte call in Calendly = conversie
+  addEventListener('message',function(e){if(e.data&&e.data.event==='calendly.event_scheduled'&&window.azTrack)azTrack('Schedule')});
+  if(!T.meta&&!T.tiktok&&!T.ga4)return;
+  function load(){if(on)return;on=true;
+    if(T.meta){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',T.meta);fbq('track','PageView')}
+    if(T.tiktok){!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=d.createElement("script");o.type="text/javascript";o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(T.tiktok);ttq.page()}(window,document,'ttq')}
+    if(T.ga4){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+T.ga4;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',T.ga4)}
+  }
+  var c=null;try{c=localStorage.getItem('az-consent')}catch(e){}
+  if(c==='ja'){load();return}if(c==='nee')return;
+  // cookiemelding
+  var b=document.createElement('div');b.className='az-ck';b.setAttribute('role','dialog');b.setAttribute('aria-label','Cookies');
+  b.innerHTML='<p>We gebruiken cookies om de website te verbeteren en je relevante advertenties te tonen.</p><div><button type="button" data-c="nee">Alleen noodzakelijk</button><button type="button" data-c="ja" class="ok">Accepteren</button></div>';
+  b.addEventListener('click',function(e){var x=e.target.closest('[data-c]');if(!x)return;try{localStorage.setItem('az-consent',x.dataset.c)}catch(err){}if(x.dataset.c==='ja')load();b.remove()});
+  (document.body?Promise.resolve():new Promise(function(r){addEventListener('DOMContentLoaded',r)})).then(function(){document.body.appendChild(b)});
+})();
+</script>
+<script>
+(function(){
+  // Alle formulieren komen binnen op dit e-mailadres (via FormSubmit). LET OP: de eerste inzending stuurt een activatiemail naar dit adres; klik die aan, anders komt er niets binnen.
+  window.AZ_MAIL='alexander@salarazimi.nl';
+  window.AZ_CC='marketing@salarazimi.nl'; // krijgt van elke aanvraag een kopie
+  window.azSend=function(f,subject){try{var d={_subject:(subject||document.title)+' · website',_template:'table',_captcha:'false',Pagina:location.href},grp={};if(window.AZ_CC)d._cc=window.AZ_CC;
+    f.querySelectorAll('input,select,textarea').forEach(function(i){if(i.type==='submit'||i.type==='button')return;
+      if(i.type==='checkbox'||i.type==='radio'){if(!i.checked)return;var row=i.closest('.f-row'),lb=row&&row.querySelector('label');var g=lb?lb.childNodes[0].textContent.split('*').join('').trim():(i.name||'Keuze');(grp[g]=grp[g]||[]).push(i.value||'ja');return}
+      if(!i.value)return;var l=f.querySelector('label[for="'+i.id+'"]');var k=l?(l.childNodes[0].textContent||l.textContent).split('*').join('').trim():(i.name||i.id||'veld');d[k]=i.value});
+    for(var g in grp){if(!d[g])d[g]=grp[g].join(', ')}
+    var to=f.getAttribute('data-mail')||window.AZ_MAIL;
+    function fs(){return fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d),keepalive:true})
+      .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||String(j.success)!=='true')throw j;return j})})}
+    // 1) eigen Vercel-functie (logt + mailt via Resend), 2) als die (nog) niet mailt: FormSubmit als reserve
+    return fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true})
+      .then(function(r){return r.ok?r.json():{ok:false}}).catch(function(){return{ok:false}})
+      .then(function(j){if(j&&j.mailed)return j;return fs().catch(function(e){if(j&&j.ok)return j;throw e})})
+      .then(function(j){if(window.azTrack)azTrack('Lead');return j})
+      .catch(function(){window.azFail(to)})}catch(e){window.azFail(window.AZ_MAIL);return Promise.resolve()}};
+  window.azFail=function(to){var b=document.getElementById('az-fail');if(!b){b=document.createElement('div');b.id='az-fail';b.setAttribute('role','alert');document.body.appendChild(b)}
+    b.innerHTML='<p><b>Je bericht is niet verstuurd.</b> Mail ons direct op <a href="mailto:'+to+'">'+to+'</a>, dan reageren we zo snel mogelijk.</p><button type="button" aria-label="Sluiten">×</button>';b.querySelector('button').onclick=function(){b.classList.remove('on')};b.classList.add('on')};
+})();
+</script>
+<script>
+(function(){
+  // Betaallinks per ticket (Mollie/Stripe payment link). Leeg = bestelling wordt gemaild en klant krijgt de betaallink per e-mail.
+  var PAY={Bronze:'',Silver:'',Gold:'',Platinum:''};
+  var PR={Bronze:499,Silver:999,Gold:1499,Platinum:1999};
+  function eur(n){return '€ '+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+  var f=document.getElementById('ck'),tks=[].slice.call(f.querySelectorAll('input[name=ticket]')),N=document.getElementById('ck-n');
+  function cur(){return tks.filter(function(t){return t.checked})[0]}
+  function qty(){var n=parseInt(N.value,10);if(!(n>=1))n=1;if(n>10)n=10;N.value=n;return n}
+  function upd(){var t=cur(),k=t.value,n=qty();
+    document.getElementById('ck-pk').textContent=k;document.getElementById('ck-pp').textContent=eur(PR[k]);
+    document.getElementById('ck-tot').textContent=eur(PR[k]*n);
+    tks.forEach(function(x){x.closest('.am-tk').classList.toggle('on',x.checked)});
+    try{history.replaceState(null,'',location.pathname+'?pkg='+k.toLowerCase())}catch(e){}}
+  // ?pkg=silver vooraf kiezen
+  var m=/[?&]pkg=([a-z]+)/i.exec(location.search);if(m){tks.forEach(function(t){if(t.value.toLowerCase()===m[1].toLowerCase())t.checked=true})}
+  tks.forEach(function(t){t.addEventListener('change',upd)});N.addEventListener('change',upd);N.addEventListener('input',upd);
+  f.querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){N.value=qty()+parseInt(b.dataset.q,10);upd()})});
+  var box=document.getElementById('ck-tks');document.getElementById('ck-change').addEventListener('click',function(){box.hidden=!box.hidden;this.textContent=box.hidden?'Ander ticket kiezen':'Sluiten'});
+  upd();
+  try{if(window.fbq)fbq('track','InitiateCheckout')}catch(e){}
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var ok=true;f.querySelectorAll('input[required]').forEach(function(i){var bad=!i.value.trim()||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value));i.classList.toggle('bad',bad);if(bad)ok=false});
+    document.getElementById('ck-err').hidden=ok;if(!ok){var b1=f.querySelector('input.bad');if(b1)b1.focus();return}
+    var t=cur(),k=t.value,n=qty(),tot=eur(PR[k]*n),btn=document.getElementById('ck-go');btn.disabled=true;btn.firstChild.textContent='Even geduld… ';
+    // extra velden voor de mail
+    var hid=[['Ticket',k],['Aantal personen',String(n)],['Totaal',tot+' excl. btw'],['Event','Transformatie Mastermind · 16 januari 2027']];
+    hid.forEach(function(p){var l=document.createElement('label'),i=document.createElement('input');i.type='hidden';i.id='ck-h-'+p[0].replace(/\W/g,'');i.value=p[1];l.setAttribute('for',i.id);l.textContent=p[0];l.hidden=true;f.appendChild(l);f.appendChild(i)});
+    var sent=(window.azSend?azSend(f,'BESTELLING Transformatie Mastermind · '+k+' × '+n+' · '+tot):null)||Promise.resolve();
+    var done=function(){
+      if(PAY[k]){location.href=PAY[k];return}
+      document.getElementById('ck-done-n').textContent=' '+document.getElementById('ck-vn').value.trim();
+      document.getElementById('ck-done-pk').textContent=k+(n>1?' × '+n:'');document.getElementById('ck-done-tot').textContent=tot;
+      document.getElementById('ck-done-m').textContent=document.getElementById('ck-mail').value.trim();
+      f.hidden=true;document.getElementById('ck-done').hidden=false;window.scrollTo({top:0,behavior:'smooth'})};
+    Promise.race([sent,new Promise(function(r){setTimeout(r,4000)})]).then(done,done)});
+})();
+</script>
+</body>
+</html>
