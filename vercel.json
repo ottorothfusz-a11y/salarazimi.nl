@@ -51,6 +51,16 @@
       "source": "/azimi-netwerk-event",
       "destination": "/transformatie-mastermind",
       "permanent": false
+    },
+    {
+      "source": "/voorbereiding",
+      "destination": "/transformatie-mastermind",
+      "permanent": false
+    },
+    {
+      "source": "/morgen",
+      "destination": "/transformatie-mastermind",
+      "permanent": false
     }
   ]
 }
