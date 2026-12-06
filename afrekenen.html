@@ -35,7 +35,6 @@
             <label class="am-tk"><input type="radio" name="ticket" value="Bronze"><span class="am-tk-n"><b>Bronze</b><small>Toegang, diner, speech en huddle</small></span><span class="am-tk-p">€ 499</span></label>
             <label class="am-tk"><input type="radio" name="ticket" value="Silver" checked><span class="am-tk-n"><b>Silver</b><small>Meest gekozen · incl. afterparty</small></span><span class="am-tk-p">€ 999</span></label>
             <label class="am-tk"><input type="radio" name="ticket" value="Gold"><span class="am-tk-n"><b>Gold</b><small>Max. 10 plaatsen · 1-op-1 met Salar</small></span><span class="am-tk-p">€ 1.499</span></label>
-            <label class="am-tk"><input type="radio" name="ticket" value="Platinum"><span class="am-tk-n"><b>Platinum</b><small>Volledig verzorgd weekend</small></span><span class="am-tk-p">€ 1.999</span></label>
           </div>
           <div class="ck-row"><span>Aantal personen</span><span class="ck-qty"><button type="button" data-q="-1" aria-label="Minder">−</button><input id="ck-n" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Aantal personen"><button type="button" data-q="1" aria-label="Meer">+</button></span></div>
           <div class="ck-row ck-tot"><span>Totaal</span><span><b id="ck-tot">€ 999</b><small>excl. btw</small></span></div>
@@ -128,8 +127,8 @@
 <script>
 (function(){
   // Betaallinks per ticket (Mollie/Stripe payment link). Leeg = bestelling wordt gemaild en klant krijgt de betaallink per e-mail.
-  var PAY={Bronze:'',Silver:'',Gold:'',Platinum:''};
-  var PR={Bronze:499,Silver:999,Gold:1499,Platinum:1999};
+  var PAY={Bronze:'',Silver:'',Gold:''};
+  var PR={Bronze:499,Silver:999,Gold:1499};
   function eur(n){return '€ '+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
   var f=document.getElementById('ck'),tks=[].slice.call(f.querySelectorAll('input[name=ticket]')),N=document.getElementById('ck-n');
   function cur(){return tks.filter(function(t){return t.checked})[0]}

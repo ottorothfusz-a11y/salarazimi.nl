@@ -3788,3 +3788,6 @@ h1,h2,h3{overflow-wrap:normal;word-break:normal;hyphens:manual;-webkit-hyphens:m
 }
 .am-bk a.am-bk-btn{display:flex;justify-content:center;align-items:center;gap:.6rem;text-align:center;box-sizing:border-box;text-decoration:none}
 @media(max-width:600px){.am-hero2 h1{font-size:clamp(2.4rem,12.2vw,4rem);letter-spacing:-.05em;overflow-wrap:normal}}
+.nw-pk .nw-pgrid{grid-template-columns:repeat(3,1fr);max-width:1100px}
+@media(max-width:1200px) and (min-width:701px){.nw-pk .nw-pgrid{grid-template-columns:repeat(3,1fr);max-width:1100px}}
+@media(max-width:960px) and (min-width:701px){.nw-pk .nw-pgrid{grid-template-columns:1fr;max-width:520px}}
