@@ -15,6 +15,8 @@ module.exports = async function handler(req, res) {
   const subject = String(d._subject || 'Aanvraag via de website').slice(0, 200);
   const fields = Object.keys(d).filter(k => k[0] !== '_').map(k => [k, String(d[k]).slice(0, 4000)]);
   console.log('AANVRAAG', JSON.stringify({ tijd: new Date().toISOString(), onderwerp: subject, velden: Object.fromEntries(fields) }));
+  // 3) Lead naar het CRM (app.salarazimi.nl → CRM → Leads) + pushmelding voor de closers. Mag nooit het formulier breken.
+  await Promise.allSettled([naarCrm(d, subject, fields), pushMelding(d, subject, fields)]);
   const key = process.env.RESEND_API_KEY;
   if (!key) { res.status(200).json({ ok: true, mailed: false }); return; }
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -39,3 +41,74 @@ module.exports = async function handler(req, res) {
     console.log('MAIL FOUT', String(e)); res.status(200).json({ ok: true, mailed: false });
   }
 };
+
+// ---- CRM-koppeling -------------------------------------------------------
+// Zelfde publieke aanmeld-functie als het aanmeldformulier van de app (publishable key, alleen aanmelden).
+const CRM_URL = process.env.CRM_URL || 'https://rvmvabwxmwgehwsfxbrt.supabase.co';
+const CRM_KEY = process.env.CRM_KEY || 'sb_publishable_2XVBN_EfweQ2BHokfwVf2w_sShErQGY';
+const CRM_AGENCY = process.env.CRM_AGENCY || 'salar';
+// Push via ntfy (gratis app, iOS/Android). Closers abonneren op dit kanaal. Leeg maken = uit.
+const NTFY_TOPIC = process.env.NTFY_TOPIC === undefined ? 'salar-leads-700cb9fa9d4c' : process.env.NTFY_TOPIC;
+const GEEN_LEAD = /sollicitatie|spreker/i;
+
+function veld(fields, re) { const f = fields.find(([k]) => re.test(k)); return f ? f[1].trim() : ''; }
+function herkomst(d) {
+  let q = new URLSearchParams('');
+  try { q = new URL(String(d.Pagina || '')).searchParams; } catch (e) {}
+  const src = (q.get('bron') || q.get('utm_source') || '').toLowerCase();
+  const ad = q.get('fbclid') || /meta|facebook|instagram|fb|ig/.test(src) && /ad|paid|cpc/.test((q.get('utm_medium') || src).toLowerCase()) || src === 'meta_ad';
+  return {
+    bron: ad ? 'meta_ad' : 'website',
+    campagne_id: q.get('campagne') || q.get('utm_campaign') || '',
+    advertentie_id: q.get('advertentie') || q.get('utm_content') || ''
+  };
+}
+function leadVan(d, subject, fields) {
+  const voor = veld(fields, /^voornaam/i), achter = veld(fields, /^achternaam/i);
+  const naam = (veld(fields, /^(volledige )?naam/i) || (voor + ' ' + achter)).trim();
+  const email = veld(fields, /mail/i);
+  if (!naam || !/@/.test(email)) return null;
+  const pagina = String(d.Pagina || '');
+  const h = herkomst(d);
+  const rest = fields.filter(([k]) => !/naam|mail|tel|whatsapp|mobiel|pagina/i.test(k)).map(([k, v]) => k + ': ' + v).join(' · ');
+  return {
+    naam, email,
+    telefoon: veld(fields, /tel|whatsapp|mobiel/i),
+    instagram: veld(fields, /instagram/i),
+    product_interesse: /marrakech/i.test(subject + pagina) ? 'marrakech' : /mastermind/i.test(subject + pagina) ? 'mastermind' : 'overig',
+    branche: '', doel: veld(fields, /doel/i),
+    obstakel_tekst: (subject + (rest ? ' — ' + rest : '')).slice(0, 1500),
+    bron: h.bron, campagne_id: h.campagne_id, advertentie_id: h.advertentie_id
+  };
+}
+async function naarCrm(d, subject, fields) {
+  try {
+    if (GEEN_LEAD.test(subject)) return;
+    const p = leadVan(d, subject, fields);
+    if (!p) return;
+    const r = await fetch(CRM_URL + '/rest/v1/rpc/crm_aanmelden', {
+      method: 'POST', signal: AbortSignal.timeout(5000),
+      headers: { apikey: CRM_KEY, Authorization: 'Bearer ' + CRM_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_agency: CRM_AGENCY, p })
+    });
+    console.log('CRM', r.status, (await r.text()).slice(0, 200));
+  } catch (e) { console.log('CRM FOUT', String(e)); }
+}
+async function pushMelding(d, subject, fields) {
+  try {
+    if (!NTFY_TOPIC || GEEN_LEAD.test(subject)) return;
+    const p = leadVan(d, subject, fields);
+    if (!p) return;
+    // Bewust alleen voornaam + herkomst: geen e-mail of telefoon naar een externe dienst.
+    const wat = subject.replace(/ · website$/, '').replace(/ · .*$/, '').slice(0, 60);
+    const r = await fetch('https://ntfy.sh', {
+      method: 'POST', signal: AbortSignal.timeout(4000), headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        topic: NTFY_TOPIC, title: 'Nieuwe lead: ' + p.naam.split(' ')[0],
+        message: wat + ' · ' + (p.bron === 'meta_ad' ? 'via ad' + (p.campagne_id ? ' (' + p.campagne_id + ')' : '') : 'via website') + '. Open het CRM om op te volgen.',
+        click: 'https://app.salarazimi.nl/', tags: ['bell'], priority: 4
+      })
+    });
+    console.log('PUSH', r.status);
+  } catch (e) { console.log('PUSH FOUT', String(e)); }
+}
