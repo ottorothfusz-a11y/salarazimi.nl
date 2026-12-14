@@ -37,9 +37,12 @@ h1 u,h2 u{text-decoration-color:#d2b36b;text-decoration-thickness:3px;text-under
 .vs-vid-strip i{width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 4px rgba(229,72,77,.2)}
 .vs-frame{position:relative;aspect-ratio:9/16;border-radius:19px;overflow:hidden;background:#000}
 .vs-frame video,.vs-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vs-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.35));border:0;cursor:pointer;width:100%}
-.vs-play span{width:84px;height:84px;border-radius:50%;background:#d2b36b;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 0 10px rgba(210,179,107,.22)}
-.vs-play svg{width:34px;height:34px;fill:#0a0a0a;margin-left:5px}
+.vs-play{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:rgba(0,0,0,.28);border:0;cursor:pointer;width:100%;font-family:inherit}
+.vs-play em{font-style:normal;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#0a0a0a;background:#d2b36b;border-radius:999px;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+@keyframes vsp{0%{box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 0 0 rgba(210,179,107,.55)}100%{box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 0 22px rgba(210,179,107,0)}}
+#vs-poster{transition:opacity .4s}
+.vs-play span{width:84px;height:84px;border-radius:50%;background:#d2b36b;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 34px rgba(0,0,0,.45);animation:vsp 1.8s ease-out infinite}
+.vs-play svg{width:38px;height:38px}
 .vs-by{display:flex;align-items:center;justify-content:center;gap:10px;color:#b9b2a5;font-size:13.5px;margin:14px 0 4px}
 .vs-by img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid rgba(210,179,107,.5)}
 .vs-by b{color:#f4eee3;font-weight:700}
@@ -106,7 +109,7 @@ footer a{color:#b9b2a5;text-decoration:none}
 .vs-modal video{max-height:88vh;max-width:100%;border-radius:16px;background:#000}
 .vs-modal button{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.5);color:#fff;font-size:24px;line-height:1;cursor:pointer}
 @media(min-width:700px){h1{font-size:38px}h2{font-size:30px}.vs-reels{grid-auto-columns:30%}body{padding-bottom:0}.vs-sticky{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vs-play span{animation:none}}
 </style>
 </head>
 <body>
@@ -118,11 +121,11 @@ footer a{color:#b9b2a5;text-decoration:none}
 <h1>Goed dat je deze stap hebt gezet<span id="vs-name"></span>. <b>Bekijk nu eerst deze video.</b></h1>
 <p class="vs-sub">In twee minuten hoor je wat er in je gesprek gebeurt, <strong>zodat je er het maximale uit haalt.</strong></p>
 <div class="vs-vid">
-  <div class="vs-vid-strip"><i></i>Kijk dit eerst · geluid aan</div>
+  <div class="vs-vid-strip"><i></i>Je video speelt al · zet het geluid aan</div>
   <div class="vs-frame" id="vs-frame">
-    <video id="vs-video" playsinline preload="none" data-hls="/vsl/ty/index.m3u8" poster="/vsl/poster-ty.jpg"></video>
+    <video id="vs-video" playsinline muted autoplay loop preload="auto" data-hls="/vsl/ty/index.m3u8" poster="/vsl/poster-ty.jpg"></video>
     <img id="vs-poster" src="/vsl/poster-ty.jpg" alt="Alexander Taselaar legt uit wat je van je gesprek mag verwachten" width="720" height="1280">
-    <button class="vs-play" id="vs-play" type="button" aria-label="Speel de video af"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+    <button class="vs-play" id="vs-play" type="button" aria-label="Speel de video af met geluid"><span><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#0a0a0a"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/></svg></span><em>Tik om te kijken met geluid</em></button>
   </div>
 </div>
 <p class="vs-by"><img src="/alx-avatar.jpg" alt=""><span><b>Alexander Taselaar</b> · rechterhand van Salar Azimi</span></p>
@@ -170,25 +173,26 @@ footer a{color:#b9b2a5;text-decoration:none}
 <p class="vs-note">Onze agenda is beperkt. We houden die tijd vrij voor ondernemers die er klaar voor zijn.</p></div>
 </main>
 <footer><span>© 2026 Salar Azimi</span><a href="/">salarazimi.nl</a></footer>
-<div class="vs-sticky" id="vs-sticky"><button class="vs-btn" type="button"><svg width="16" height="16" fill="#0a0a0a" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg> Bekijk eerst de video</button></div>
+<div class="vs-sticky" id="vs-sticky"><button class="vs-btn" type="button"><svg width="16" height="16" fill="#0a0a0a" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg> Kijk met geluid</button></div>
 <div class="vs-modal" id="vs-modal" hidden><button type="button" aria-label="Sluiten">×</button><video controls playsinline></video></div>
 <script src="/vsl/hls.min.js" defer></script>
 <script>
 (function(){
-  var f=document.getElementById('vs-frame'),v=document.getElementById('vs-video'),p=document.getElementById('vs-play'),po=document.getElementById('vs-poster'),st=document.getElementById('vs-sticky'),src=v.getAttribute('data-hls'),ready=false;
-  function start(){
-    if(!ready){ready=true;
-      if(window.Hls&&Hls.isSupported()){var h=new Hls({maxBufferLength:20});h.loadSource(src);h.attachMedia(v);h.on(Hls.Events.MANIFEST_PARSED,function(){var q=v.play();if(q&&q.catch)q.catch(function(){})})}
-      else{v.src=src}
-    }
-    p.style.display='none';po.style.display='none';v.controls=true;v.muted=false;
-    var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
-    if(st)st.classList.add('off');
-  }
+  var f=document.getElementById('vs-frame'),v=document.getElementById('vs-video'),p=document.getElementById('vs-play'),po=document.getElementById('vs-poster'),st=document.getElementById('vs-sticky'),src=v.getAttribute('data-hls'),inited=false,sound=false;
+  function init(){if(inited)return;inited=true;
+    var apple=/Apple/.test(navigator.vendor||'')&&v.canPlayType('application/vnd.apple.mpegurl');
+    if(!apple&&window.Hls&&Hls.isSupported()){var h=new Hls({maxBufferLength:20});h.loadSource(src);h.attachMedia(v);h.on(Hls.Events.MANIFEST_PARSED,function(){tryPlay()})}
+    else{v.src=src;tryPlay()}}
+  function tryPlay(){var q=v.play();if(q&&q.catch)q.catch(function(){})}
+  // stille voorvertoning: de video loopt al, zonder geluid
+  function preview(){v.muted=true;v.loop=true;init()}
+  v.addEventListener('playing',function(){po.style.opacity='0'});
+  function start(){sound=true;init();v.loop=false;v.muted=false;try{v.currentTime=0}catch(e){}v.controls=true;p.style.display='none';po.style.display='none';tryPlay();if(st)st.classList.add('off')}
   p.addEventListener('click',start);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',preview);else preview();
   if(st){st.querySelector('button').addEventListener('click',function(){f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(start,350)});
-    v.addEventListener('pause',function(){if(v.currentTime<v.duration-2)st.classList.remove('off')});
-    v.addEventListener('play',function(){st.classList.add('off')});
+    v.addEventListener('pause',function(){if(sound&&v.currentTime<v.duration-2)st.classList.remove('off')});
+    v.addEventListener('play',function(){if(sound)st.classList.add('off')});
     v.addEventListener('ended',function(){st.classList.add('off')});}
   var M=document.getElementById('vs-modal'),mv=M&&M.querySelector('video');
   function closeM(){mv.pause();mv.removeAttribute('src');mv.load();M.hidden=true;document.body.style.overflow=''}
