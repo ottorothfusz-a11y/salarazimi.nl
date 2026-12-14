@@ -173,8 +173,7 @@ footer a{color:#b9b2a5;text-decoration:none}
   var f=document.getElementById('vs-frame'),v=document.getElementById('vs-video'),p=document.getElementById('vs-play'),po=document.getElementById('vs-poster'),st=document.getElementById('vs-sticky'),src=v.getAttribute('data-hls'),ready=false;
   function start(){
     if(!ready){ready=true;
-      if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src}
-      else if(window.Hls&&Hls.isSupported()){var h=new Hls({maxBufferLength:20});h.loadSource(src);h.attachMedia(v)}
+      if(window.Hls&&Hls.isSupported()){var h=new Hls({maxBufferLength:20});h.loadSource(src);h.attachMedia(v);h.on(Hls.Events.MANIFEST_PARSED,function(){var q=v.play();if(q&&q.catch)q.catch(function(){})})}
       else{v.src=src}
     }
     p.style.display='none';po.style.display='none';v.controls=true;v.muted=false;
