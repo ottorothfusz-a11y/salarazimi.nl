@@ -928,8 +928,8 @@ button.btn-dark{border:0;cursor:pointer;font-family:var(--font)}
 .px-thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .px-thumb-play{position:absolute;right:.8rem;bottom:.8rem;width:2.6rem;height:2.6rem;border-radius:50%;background:#f4eee3;display:grid;place-items:center;opacity:0;transform:scale(.85);transition:opacity .25s,transform .25s}
 .px-thumb-play svg{width:1.05rem;height:1.05rem;fill:#0a0806;margin-left:.12rem}
-.px-card:hover .px-thumb,.px-card:focus-visible .px-thumb{transform:scale(1.045);box-shadow:0 1.2rem 2.8rem rgba(0,0,0,.6)}
-.px-card:hover .px-thumb-play,.px-card:focus-visible .px-thumb-play{opacity:1;transform:none}
+.px-card:focus-visible .px-thumb{transform:scale(1.045);box-shadow:0 1.2rem 2.8rem rgba(0,0,0,.6)}
+.px-card:focus-visible .px-thumb-play{opacity:1;transform:none}
 .px-card:focus-visible{outline:none}
 .px-card:focus-visible .px-thumb{box-shadow:0 0 0 2px #dfb96e,0 1.2rem 2.8rem rgba(0,0,0,.6)}
 .px-card-txt{display:block;padding:.9rem .1rem 0}
@@ -3794,3 +3794,6 @@ h1,h2,h3{overflow-wrap:normal;word-break:normal;hyphens:manual;-webkit-hyphens:m
 
 /* ===== TM pakketten: 1 kolom op telefoon (fix overflow) ===== */
 @media(max-width:700px){.nw-pk .nw-pgrid{grid-template-columns:minmax(0,1fr)!important;max-width:none}}
+
+/* hover-effecten alleen met een muis: op iPhone werkt de eerste tik dan meteen als klik */
+@media (hover:hover){.px-card:hover .px-thumb{transform:scale(1.045);box-shadow:0 1.2rem 2.8rem rgba(0,0,0,.6)}.px-card:hover .px-thumb-play{opacity:1;transform:none}}
