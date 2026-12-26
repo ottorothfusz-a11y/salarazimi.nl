@@ -6,6 +6,15 @@
 //   ?fv=origineel   altijd de vaste pagina uit deze repo
 export const config = {
   matcher: [
+    '/transformatie-mastermind',
+    '/transformatie-mastermind-direct',
+    '/afrekenen',
+    '/transformatie-mastermind-bedankt',
+    '/gesprek-ingepland',
+    '/voor-je-gesprek',
+    '/gesprek-bevestigd',
+    '/strategische-mastermind',
+    '/bedankt-voor-het-vertrouwen',
     '/funnel-test',
   ],
 };
@@ -58,6 +67,7 @@ function pagina(html, id, pad, test, request) {
     'content-type': 'text/html; charset=utf-8',
     'cache-control': test ? 'no-store' : 'public, max-age=0, must-revalidate',
     'x-funnel-versie': String(id).slice(0, 8) + (test ? '-test' : ''),
+    'x-funnel-mw': '2',
   };
   if (test || pad === '/funnel-test') headers['x-robots-tag'] = 'noindex, nofollow';
   return new Response(request.method === 'HEAD' ? null : html, { status: 200, headers });
