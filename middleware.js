@@ -13,9 +13,11 @@ export const config = {
 const SB = 'https://rvmvabwxmwgehwsfxbrt.supabase.co/rest/v1/rpc/';
 const KEY = 'sb_publishable_2XVBN_EfweQ2BHokfwVf2w_sShErQGY'; // openbare sleutel, alleen lezen via os_funnel_*
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const VERS = 20000; // zo lang (ms) onthouden we welke pagina's een upload live hebben
+const VERS = 15000;  // zo lang (ms) is de lijst "welke pagina heeft een upload live" vers
+const OUD = 45000;   // tot hier gebruiken we de oude lijst terwijl we op de achtergrond verversen
+const RUST = 8000;   // na een storing zo lang niet opnieuw proberen, zodat bezoekers niet hoeven te wachten
 
-let stand = null, standOp = 0, standBezig = null;
+let stand = null, standOp = 0, standBezig = null, standRust = 0, htmlRust = 0;
 const paginas = new Map(); // versie-id -> html
 
 const door = () => new Response(null, { headers: { 'x-middleware-next': '1' } });
@@ -35,17 +37,20 @@ async function rpc(fn, body, ms) {
 }
 
 function haalStand(ctx) {
-  if (stand && Date.now() - standOp < VERS) return stand;
+  const nu = Date.now(), leeftijd = nu - standOp;
+  if (stand && leeftijd < VERS) return stand;
+  if (!stand && nu < standRust) return null; // database was net onbereikbaar: meteen door naar de vaste pagina
   if (!standBezig) {
-    standBezig = rpc('os_funnel_stand', {}, stand ? 2000 : 2500).then((s) => {
+    standBezig = rpc('os_funnel_stand', {}, stand ? 2000 : 1500).then((s) => {
       if (s && typeof s === 'object' && !Array.isArray(s)) { stand = s; standOp = Date.now(); }
-      else if (stand) standOp = Date.now() - VERS + 5000; // storing: de oude stand nog 5 s gebruiken, dan opnieuw proberen
+      else if (stand) standOp = Date.now() - VERS + 5000; // storing: de oude lijst nog 5 s gebruiken, dan opnieuw proberen
+      else standRust = Date.now() + RUST;
       standBezig = null;
       return stand;
     });
     try { if (ctx && ctx.waitUntil) ctx.waitUntil(standBezig); } catch (e) {}
   }
-  return stand || standBezig; // is er al een stand, dan hoeft de bezoeker niet te wachten
+  return stand && leeftijd < OUD ? stand : standBezig; // is de lijst nog redelijk vers, dan hoeft de bezoeker niet te wachten
 }
 
 function pagina(html, id, pad, test, request) {
@@ -81,11 +86,13 @@ export default async function middleware(request, ctx) {
     if (!id) return door();
     let html = paginas.get(id);
     if (!html) {
-      const v = await rpc('os_funnel_html', { p_pad: pad, p_versie: null }, 4000);
+      if (Date.now() < htmlRust) return door();
+      const v = await rpc('os_funnel_html', { p_pad: pad, p_versie: null }, 3000);
+      if (v === undefined) htmlRust = Date.now() + RUST;
       if (!v || typeof v.html !== 'string' || !v.html) return door();
       html = v.html;
       paginas.set(v.id, html);
-      if (paginas.size > 30) paginas.delete(paginas.keys().next().value);
+      if (paginas.size > 12) paginas.delete(paginas.keys().next().value);
       return pagina(html, v.id, pad, false, request);
     }
     return pagina(html, id, pad, false, request);
