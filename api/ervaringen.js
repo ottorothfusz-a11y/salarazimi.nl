@@ -2,7 +2,7 @@
 // Vervangt de eerdere versie: de videoknop gaat nu naar de openbare Canva-pagina.
 // Omgevingsvariabele: TELLER_URL = de web-app-link uit het Apps Script van Salar.
 // Telt openingen, kliks en afmeldingen, en stuurt mensen daarna door.
-const PAGINA = 'https://canva.link/sodpjo6wyepp7ok';
+const PAGINA = 'https://salarazimi.my.canva.site/ervaringen';
 const AGENDA = 'https://calendly.com/alexander-salarazimi/consultancygesprek-expert-salar-azimi';
 const GIF = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 
